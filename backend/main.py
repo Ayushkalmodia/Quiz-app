@@ -11,7 +11,6 @@ from questions import (
 
 app = FastAPI()
 
-# Enable CORS for frontend development
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://localhost:5174"],
@@ -19,13 +18,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Simplified single-user in-memory approach
-# This is intentionally basic for a demo/assignment scenario:
-# - No database required for quick setup
-# - Single user tracked by hardcoded ID
-# - Data resets on server restart
-# - Suitable for demonstration purposes only
 
 class QuestionResponse(BaseModel):
     id: int
@@ -41,7 +33,6 @@ class AnswerResponse(BaseModel):
     score: int
     total_questions: int
 
-# Track user progress in memory (resets on server restart)
 user_scores: Dict[str, Dict[str, Any]] = {}
 
 @app.get("/api/questions/{question_id}", response_model=QuestionResponse)

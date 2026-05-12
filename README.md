@@ -58,7 +58,7 @@ Open `http://localhost:5173`
 
 ### Results Screen
 
-![Results Screen](./screenshots/results-screen.png)
+![Results Screen](./screenshots/result-screen.png)
 
 ## Notes
 

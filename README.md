@@ -1,4 +1,4 @@
-# Full Stack Quiz
+# Full Stack Quiz App
 
 Small full-stack quiz app built with React, FastAPI, and Tailwind CSS.
 

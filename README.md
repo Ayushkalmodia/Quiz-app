@@ -2,7 +2,7 @@
 
 Small full-stack quiz app built with React, FastAPI, and Tailwind CSS.
 
-The app displays one question at a time, tracks score progress, and validates answers on the backend so correct answers are never exposed to the frontend.
+The app displays one question at a time, tracks progress, and validates answers on the backend so correct answers are never exposed to the frontend.
 
 ## Tech Stack
 
@@ -15,7 +15,8 @@ The app displays one question at a time, tracks score progress, and validates an
 * 10 web development quiz questions
 * Progress tracking
 * Server-side answer validation
-* Summary screen with final score
+* Final score summary
+* Responsive layout
 
 ## Run Locally
 
@@ -41,82 +42,26 @@ Open `http://localhost:5173`
 
 ## API Endpoints
 
-* `GET /api/questions/{id}` - Get question
-* `POST /api/answer` - Submit answer
-* `GET /api/score` - Get progress
-* `GET /api/reset` - Reset quiz
+* `GET /api/questions/{id}`
+* `POST /api/answer`
+* `GET /api/reset`
 
 ## Screenshots
 
 ### Quiz Screen
 
-![Quiz Screen](https://github.com/user/repo/raw/main/screenshot.png)
-*Main quiz interface showing question, options, and progress tracking*
+![Quiz Screen](./screenshots/quiz-screen.png)
+
+### Answer Feedback
+
+![Answer Feedback](./screenshots/answer-feedback.png)
 
 ### Results Screen
 
-![Results Screen](https://github.com/user/repo/raw/main/complete.png)
-*Final results screen with score, percentage, and performance feedback*
+![Results Screen](./screenshots/results-screen.png)
 
-## 🏗 Architecture
+## Notes
 
-### Design Principles
-- **Simplicity**: Intentionally basic for demonstration purposes
-- **Security**: Answer validation handled server-side only
-- **Performance**: In-memory storage for optimal speed
-- **Maintainability**: Clear separation of concerns
-
-### Data Flow
-1. **Frontend** requests questions from backend (no answers included)
-2. **User** selects answer and submits to backend
-3. **Backend** validates answer against correct answer
-4. **Backend** returns validation result and updated score
-5. **Frontend** displays feedback and progresses to next question
-
-### Security Considerations
-- ✅ Answers never exposed to frontend
-- ✅ Server-side score validation
-- ✅ No client-side score manipulation possible
-- ✅ CORS properly configured for development
-
-## 📝 Quiz Content
-
-The application includes 7 diverse questions covering:
-- **Geography**: World capitals and oceans
-- **Science**: Planetary knowledge
-- **Mathematics**: Basic arithmetic
-- **Art**: Famous paintings and artists
-- **History**: Major world events
-
-Questions are easily modifiable in `backend/main.py` under the `quiz_questions` array.
-
-## 🔧 Development Notes
-
-### Intentional Simplifications
-- **Single User**: Hardcoded user ID for demo purposes
-- **In-Memory Storage**: Data resets on server restart
-- **No Authentication**: Simplified for assignment scope
-- **Basic Error Handling**: Focused on core functionality
-
-### Production Considerations
-For production deployment, consider:
-- Database integration (PostgreSQL, MongoDB)
-- User authentication system
-- Persistent session management
-- Enhanced error handling
-- Comprehensive logging
-- Unit and integration tests
-
-## 🎯 Learning Outcomes
-
-This project demonstrates:
-- Full-stack development with modern frameworks
-- RESTful API design and implementation
-- Frontend state management and UX design
-- Security best practices (answer validation)
-- Responsive design and accessibility
-- Clean code principles and maintainability
-
----
-
-**Built as a demonstration of full-stack development capabilities for take-home assignments.**
+* Uses in-memory storage only
+* Questions are stored separately in `questions.py`
+* Built as a small take-home assignment project
